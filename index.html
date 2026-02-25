@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orman Muhafızı - Doğa Canlandırma Macerası</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #00aaff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        /* Başlangıç Ekranı - Görkemli Oyun Login Sayfası */
+        #blocker {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 25, 40, 0.95), rgba(0, 5, 10, 0.99));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Login Arkası Sihirli Küreler */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        .orb1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(0, 255, 150, 0.35);
+            top: -5%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 450px;
+            height: 450px;
+            background: rgba(0, 150, 255, 0.25);
+            bottom: -10%;
+            right: 5%;
+            animation-duration: 15s;
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: rgba(100, 255, 50, 0.25);
+            top: 50%;
+            left: 70%;
+            animation-duration: 12s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                transform: translateY(-70px) scale(1.3);
+            }
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.05);
+            max-width: 600px;
+            width: 90%;
+            transform: translateY(0);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9), inset 0 0 50px rgba(255, 255, 255, 0.08);
+        }
+
+        .login-title {
+            font-size: 64px;
+            font-weight: 900;
+            margin: 0 0 20px 0;
+            background: linear-gradient(135deg, #00ff88 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 40px rgba(0, 255, 136, 0.4);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: pulseTitle 3s infinite alternate;
+        }
+
+        @keyframes pulseTitle {
+            0% {
+                filter: brightness(1) drop-shadow(0 0 20px rgba(0, 255, 136, 0.2));
+            }
+
+            100% {
+                filter: brightness(1.2) drop-shadow(0 0 30px rgba(0, 255, 136, 0.6));
+            }
+        }
+
+        .login-desc {
+            font-size: 20px;
+            color: #cceeff;
+            margin-bottom: 50px;
+            line-height: 1.8;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #00ee77 0%, #00bb44 100%);
+            color: #002200;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 60px;
+            font-size: 26px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 15px 35px rgba(0, 238, 119, 0.4), inset 0 5px 15px rgba(255, 255, 255, 0.4);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+
+            20% {
+                left: 200%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        .play-btn:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 20px 45px rgba(0, 238, 119, 0.7), inset 0 5px 20px rgba(255, 255, 255, 0.6);
+            background: linear-gradient(135deg, #11ff88 0%, #11cc55 100%);
+            color: #001100;
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .controls-info {
+            margin-top: 50px;
+            font-size: 15px;
+            color: #99bbff;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .key-badge {
+            display: inline-block;
+            background: linear-gradient(180deg, #334466 0%, #112233 100%);
+            padding: 6px 12px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            margin-right: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 3px solid rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* Nişangah */
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #crosshair::before,
+        #crosshair::after {
+            content: '';
+            position: absolute;
+            background: rgba(0, 255, 200, 0.9);
+            box-shadow: 0 0 5px rgba(0, 255, 200, 0.5);
+        }
+
+        #crosshair::before {
+            top: 11px;
+            left: 0;
+            width: 24px;
+            height: 2px;
+        }
+
+        #crosshair::after {
+            top: 0;
+            left: 11px;
+            width: 2px;
+            height: 24px;
+        }
+
+        /* UI Overlay - Glassmorphism */
+        .ui-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .glass-panel {
+            background: rgba(0, 30, 50, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: white;
+            padding: 12px 25px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        #score-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #score-panel span {
+            color: #55ff55;
+            text-shadow: 0 0 10px rgba(85, 255, 85, 0.8);
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        #badges-panel {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Rozetler (Başlangıçta Sönük) */
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: bold;
+            opacity: 0.3;
+            /* Sönük */
+            filter: grayscale(100%);
+            /* Renksiz */
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Rozetler Açıldıktan Sonra */
+        .badge.unlocked {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .badge.unlocked .badge-icon {
+            box-shadow: 0 0 20px currentColor;
+            /* Kendi renginde parlama */
+            background: rgba(0, 50, 20, 0.8);
+            border-width: 3px;
+        }
+
+        .badge-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            border: 2px solid;
+            font-size: 1.4rem;
+            background: rgba(0, 0, 0, 0.7);
+            transition: all 0.5s;
+        }
+
+        .badge-bronze {
+            border-color: #00ffff;
+            color: #00ffff;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        .badge-silver {
+            border-color: #55ff55;
+            color: #55ff55;
+            text-shadow: 0 0 5px #55ff55;
+        }
+
+        /* Rozet Kazanma Bildirimi */
+        #badge-notification {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(0, 40, 20, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid #55ff55;
+            border-radius: 20px;
+            padding: 30px 60px;
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 0 0 15px #55ff55;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(85, 255, 85, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            transition: all 0.6s cubic-bezier(0.25, 1.5, 0.5, 1);
+            white-space: pre-line;
+            /* \n kullanabilmek için */
+        }
+
+        #badge-notification.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        #water-fx-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .water-drop {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, #ccffff 0%, #00aaff 100%);
+            border-radius: 50%;
+            bottom: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: shootWater 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            box-shadow: 0 0 12px #00aaff;
+        }
+
+        @keyframes shootWater {
+            0% {
+                transform: translate(-50%, 60px) scale(0.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -100px) scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Oyun Login Ekranı -->
+    <div id="blocker">
+        <!-- Arkaplan Parlamaları -->
+        <div class="bg-orb orb1"></div>
+        <div class="bg-orb orb2"></div>
+        <div class="bg-orb orb3"></div>
+
+        <div class="login-box">
+            <h1 class="login-title">Orman Muhafızı</h1>
+            <p class="login-desc">Sihirli ormanın ulu ağaçları kurumaya yüz tuttu. Su gücünü kullanarak onları yeniden
+                hayata döndür ve ormanın efsanevi koruyucusu ol!</p>
+
+            <button class="play-btn" id="start-btn">Oyuna Başla</button>
+
+            <div class="controls-info">
+                <div><span class="key-badge">W A S D</span> Harekete Geç</div>
+                <div><span class="key-badge">FARE</span> Doğaya Bak</div>
+                <div><span class="key-badge">BOŞLUK</span> Sıçra</div>
+                <div><span class="key-badge">SOL TIK</span> Hayat Ver 💦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim Ekranı -->
+    <div id="badge-notification">Tebrikler!\nRozeti Kazandın!</div>
+
+    <div id="crosshair"></div>
+    <div id="water-fx-container"></div>
+
+    <div class="ui-container">
+        <div id="badges-panel">
+            <div class="glass-panel badge" id="badge1">
+                <div class="badge-icon badge-bronze">💧</div>
+                Yaşam Kaynağı
+            </div>
+            <div class="glass-panel badge" id="badge2">
+                <div class="badge-icon badge-silver">🌳</div>
+                Doğa Muhafızı
+            </div>
+        </div>
+        <div id="score-panel" class="glass-panel">
+            Yeşil Ağaçlar: <span id="score">0</span>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+
+        // --- Temel Kurulum ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x3abbff);
+        scene.fog = new THREE.FogExp2(0x3abbff, 0.012);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 3, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+        document.body.appendChild(renderer.domElement);
+
+        // --- Kontroller (First Person) ---
+        const controls = new PointerLockControls(camera, document.body);
+        const blocker = document.getElementById('blocker');
+        const startBtn = document.getElementById('start-btn');
+
+        startBtn.addEventListener('click', () => controls.lock());
+        controls.addEventListener('lock', () => blocker.style.display = 'none');
+        controls.addEventListener('unlock', () => blocker.style.display = 'flex');
+
+        // --- Hareket ve Fizik Değişkenleri ---
+        let moveForward = false, moveBackward = false, moveLeft = false, moveRight = false;
+        let canJump = false;
+        const velocity = new THREE.Vector3();
+        const direction = new THREE.Vector3();
+        const clock = new THREE.Clock();
+
+        let score = 0;
+        let yasamKaynagiAcildi = false;
+        let dogaMuhafiziAcildi = false;
+
+        document.addEventListener('keydown', (event) => {
+            switch (event.code) {
+                case 'ArrowUp': case 'KeyW': moveForward = true; break;
+                case 'ArrowLeft': case 'KeyA': moveLeft = true; break;
+                case 'ArrowDown': case 'KeyS': moveBackward = true; break;
+                case 'ArrowRight': case 'KeyD': moveRight = true; break;
+                case 'Space': if (canJump) velocity.y += 15; canJump = false; break;
+            }
+        });
+
+        document.addEventListener('keyup', (event) => {
+            switch (event.code) {
+                case 'ArrowUp': case 'KeyW': moveForward = false; break;
+                case 'ArrowLeft': case 'KeyA': moveLeft = false; break;
+                case 'ArrowDown': case 'KeyS': moveBackward = false; break;
+                case 'ArrowRight': case 'KeyD': moveRight = false; break;
+            }
+        });
+
+        // --- Rozet Bildirim Sistemi ---
+        function checkBadges() {
+            // İlk Rozet: 1 Ağaçsulama (50 Puan)
+            if (score >= 50 && !yasamKaynagiAcildi) {
+                yasamKaynagiAcildi = true;
+                document.getElementById('badge1').classList.add('unlocked');
+                showNotification("Tebrikler!\n'Yaşam Kaynağı' Rozetini Kazandın!");
+            }
+            // İkinci Rozet: 10 Ağaç sulama (500 Puan)
+            if (score >= 500 && !dogaMuhafiziAcildi) {
+                dogaMuhafiziAcildi = true;
+                document.getElementById('badge2').classList.add('unlocked');
+                showNotification("Mükemmel!\n'Doğa Muhafızı' Rozetini Kazandın!");
+            }
+        }
+
+        function showNotification(text) {
+            const notif = document.getElementById('badge-notification');
+            notif.innerText = text;
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 4500); // 4.5 saniye ekranda kal
+        }
+
+        // --- Su Sıkma ve Etkileşim ---
+        const raycaster = new THREE.Raycaster();
+        const center = new THREE.Vector2(0, 0);
+
+        document.addEventListener('mousedown', (event) => {
+            if (!controls.isLocked) return;
+            if (event.button === 0) {
+                const fxContainer = document.getElementById('water-fx-container');
+                const drop = document.createElement('div');
+                drop.className = 'water-drop';
+                drop.style.left = `calc(50% + ${(Math.random() - 0.5) * 40}px)`;
+                drop.style.bottom = `calc(50% - 20px)`;
+                fxContainer.appendChild(drop);
+                setTimeout(() => drop.remove(), 300);
+
+                raycaster.setFromCamera(center, camera);
+                const intersects = raycaster.intersectObjects(interactableMeshes);
+
+                if (intersects.length > 0) {
+                    const hit = intersects[0].object;
+                    const dist = intersects[0].distance;
+                    if (hit.userData.isTree && dist < 120) {
+                        const treeObj = hit.userData.treeObj;
+                        if (!treeObj.isWatered) {
+                            treeObj.isWatered = true;
+
+                            // Canlı yemyeşil yaprak materyali
+                            const aliveLeavesMat = new THREE.MeshStandardMaterial({
+                                color: 0x11ff22,
+                                roughness: 0.6,
+                                flatShading: true
+                            });
+
+                            treeObj.leaves.children.forEach(mesh => {
+                                mesh.material = aliveLeavesMat;
+                            });
+
+                            // Görkemli büyüme efekti
+                            treeObj.leaves.scale.set(0.1, 0.1, 0.1);
+                            treeObj.scaleTarget = 1 + (Math.random() * 0.2);
+
+                            // Gövdeyi cıvıl cıvıl kahverengi yap
+                            treeObj.trunk.material.color.setHex(0x5c3a21);
+
+                            score += 50;
+                            document.getElementById('score').innerText = score;
+
+                            // Rozetleri kontrol et
+                            checkBadges();
+
+                            // Efekt pozisyonunu hesapla
+                            const sparkPos = new THREE.Vector3();
+                            sparkPos.copy(treeObj.group.position);
+                            sparkPos.y += 10; // Ağacın orta üstünden sıçrasın
+                            createSparkleEffect(sparkPos);
+                        }
+                    }
+                }
+            }
+        });
+
+        // HATA FIXI: Parçacık vektörlerinin doğrudan mesh üzerinde aranmaması
+        const particles = [];
+        const particleGeo = new THREE.IcosahedronGeometry(0.4, 0);
+        function createSparkleEffect(pos) {
+            for (let i = 0; i < 30; i++) {
+                const mat = new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true });
+                if (Math.random() > 0.4) mat.color.setHex(0x55ff55);
+                if (Math.random() > 0.8) mat.color.setHex(0xffffff);
+
+                const pMesh = new THREE.Mesh(particleGeo, mat);
+                pMesh.position.copy(pos);
+                pMesh.position.x += (Math.random() - 0.5) * 5;
+                pMesh.position.y += (Math.random() - 0.5) * 5 - 2;
+                pMesh.position.z += (Math.random() - 0.5) * 5;
+
+                const pVelocity = new THREE.Vector3((Math.random() - 0.5) * 12, (Math.random() * 8) + 4, (Math.random() - 0.5) * 12);
+                scene.add(pMesh);
+
+                // velocity değişkenini mesh'in içine değil, obje property'sine attık
+                particles.push({ mesh: pMesh, life: 1.5 + Math.random(), velocity: pVelocity });
+            }
+        }
+
+        // --- Işıklandırma ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xfffae6, 1.4);
+        dirLight.position.set(50, 150, 50);
+        dirLight.castShadow = true;
+        // Gölge performans iyileştirmesi
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.camera.far = 200;
+        dirLight.shadow.camera.left = -80;
+        dirLight.shadow.camera.right = 80;
+        dirLight.shadow.camera.top = 80;
+        dirLight.shadow.camera.bottom = -80;
+        scene.add(dirLight);
+
+        // --- Çevre Tasarımı ---
+
+        // 1. Low-Poly Zemin
+        const groundGeo = new THREE.PlaneGeometry(300, 300, 40, 40);
+        const posAttribute = groundGeo.attributes.position;
+        for (let i = 0; i < posAttribute.count; i++) {
+            const z = posAttribute.getZ(i);
+            posAttribute.setZ(i, z + (Math.random() * 2.0));
+        }
+        groundGeo.computeVertexNormals();
+        const groundMat = new THREE.MeshStandardMaterial({ color: 0x55da44, roughness: 0.9, flatShading: true });
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // 2. Nehir
+        const riverGeo = new THREE.PlaneGeometry(300, 15, 10, 1);
+        const riverMat = new THREE.MeshStandardMaterial({
+            color: 0x00ccff,
+            transparent: true,
+            opacity: 0.85,
+            roughness: 0.1,
+            metalness: 0.1,
+            flatShading: true
+        });
+        const river = new THREE.Mesh(riverGeo, riverMat);
+        river.rotation.x = -Math.PI / 2;
+        river.position.y = 0.5;
+        river.position.z = -15;
+        scene.add(river);
+
+        // 3. Görkemli Low-Poly Ağaç Üretici 
+        const interactableMeshes = [];
+        const trees = [];
+
+        function createMajesticTree(x, z) {
+            const tree = new THREE.Group();
+
+            // Gövde 
+            const trunkHeight = 5 + Math.random() * 4;
+            const trunkGeo = new THREE.CylinderGeometry(0.8 + Math.random() * 0.5, 1.2 + Math.random() * 0.6, trunkHeight, 7);
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6e5c53, roughness: 1.0, flatShading: true });
+            const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+            trunk.position.y = trunkHeight / 2;
+            trunk.castShadow = true;
+            trunk.receiveShadow = true;
+            tree.add(trunk);
+
+            // Yapraklar (3 Katmanlı Görkemli Çam Yapısı)
+            const leavesGroup = new THREE.Group();
+            const deadMat = new THREE.MeshStandardMaterial({ color: 0x9b7a42, roughness: 1, flatShading: true });
+
+            const r1 = 4.5 + Math.random() * 1.5;
+            const h1 = 6 + Math.random() * 2;
+            const l1Geo = new THREE.ConeGeometry(r1, h1, 6);
+            const l1 = new THREE.Mesh(l1Geo, deadMat);
+            l1.position.y = trunkHeight - 1;
+            l1.castShadow = true;
+            l1.receiveShadow = true;
+            leavesGroup.add(l1);
+
+            const r2 = r1 * 0.75;
+            const h2 = h1 * 0.9;
+            const l2Geo = new THREE.ConeGeometry(r2, h2, 6);
+            const l2 = new THREE.Mesh(l2Geo, deadMat);
+            l2.position.y = trunkHeight + (h1 / 2);
+            l2.castShadow = true;
+            l2.receiveShadow = true;
+            leavesGroup.add(l2);
+
+            const r3 = r2 * 0.7;
+            const h3 = h2 * 0.8;
+            const l3Geo = new THREE.ConeGeometry(r3, h3, 6);
+            const l3 = new THREE.Mesh(l3Geo, deadMat);
+            l3.position.y = trunkHeight + (h1 / 2) + (h2 / 2);
+            l3.castShadow = true;
+            l3.receiveShadow = true;
+            leavesGroup.add(l3);
+
+            tree.add(leavesGroup);
+            tree.position.set(x, 0, z);
+            scene.add(tree);
+
+            const treeData = { group: tree, trunk: trunk, leaves: leavesGroup, isWatered: false, scaleTarget: 1.0 };
+            trees.push(treeData);
+
+            leavesGroup.children.forEach(mesh => {
+                mesh.userData = { isTree: true, treeObj: treeData };
+                interactableMeshes.push(mesh);
+            });
+            trunk.userData = { isTree: true, treeObj: treeData };
+            interactableMeshes.push(trunk);
+        }
+
+        for (let i = 0; i < 90; i++) {
+            const x = (Math.random() - 0.5) * 250;
+            const z = (Math.random() - 0.5) * 250;
+            if (Math.abs(z - (-15)) > 12 && Math.abs(x) > 5 && Math.abs(z) > 5) {
+                createMajesticTree(x, z);
+            }
+        }
+
+        // --- Yeniden Boyutlandırma ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- Animasyon Döngüsü ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const rawDelta = clock.getDelta();
+            const delta = Math.min(rawDelta, 0.1);
+
+            // Ağaç büyüme animasyonu
+            trees.forEach(tree => {
+                if (tree.isWatered && tree.leaves.scale.x < tree.scaleTarget) {
+                    const growSpeed = delta * 2.5;
+                    tree.leaves.scale.x += growSpeed;
+                    tree.leaves.scale.y += growSpeed;
+                    tree.leaves.scale.z += growSpeed;
+
+                    tree.leaves.rotation.y += growSpeed * 0.5;
+
+                    if (tree.leaves.scale.x > tree.scaleTarget) {
+                        tree.leaves.scale.setScalar(tree.scaleTarget);
+                    }
+                }
+            });
+
+            // Parçacık animasyonu (HATA BURADA DÜZELTİLDİ)
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i]; // p objesi artik { mesh, life, velocity } iceriyor.
+                p.life -= delta * 1.5;
+
+                // p.velocity objesi uzerinden y degeri dusurulur
+                p.velocity.y -= 15 * delta;
+
+                // p.mesh.position uzerine velocity eklenir
+                p.mesh.position.addScaledVector(p.velocity, delta);
+                p.mesh.rotation.x += delta * 10;
+                p.mesh.rotation.y += delta * 10;
+                p.mesh.scale.setScalar(Math.max(0, p.life));
+
+                if (p.life <= 0 || p.mesh.position.y < 0) {
+                    scene.remove(p.mesh);
+                    particles.splice(i, 1);
+                }
+            }
+
+            // Fizik ve Hareket
+            if (controls.isLocked === true) {
+                velocity.x -= velocity.x * 12.0 * delta;
+                velocity.z -= velocity.z * 12.0 * delta;
+                velocity.y -= 40.0 * delta;
+
+                direction.z = Number(moveForward) - Number(moveBackward);
+                direction.x = Number(moveRight) - Number(moveLeft);
+                direction.normalize();
+
+                const speed = 500;
+                if (moveForward || moveBackward) velocity.z -= direction.z * speed * delta;
+                if (moveLeft || moveRight) velocity.x -= direction.x * speed * delta;
+
+                controls.moveRight(-velocity.x * delta);
+                controls.moveForward(-velocity.z * delta);
+
+                controls.getObject().position.y += (velocity.y * delta);
+
+                if (controls.getObject().position.y < 3) {
+                    velocity.y = 0;
+                    controls.getObject().position.y = 3;
+                    canJump = true;
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>
